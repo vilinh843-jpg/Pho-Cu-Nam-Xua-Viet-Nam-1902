@@ -8,7 +8,1031 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+/* Phố Cũ Năm Xưa (1902) — Design System Tokens (UI/UX Pro Max: Vietnamese Heritage + Editorial) */
+:root {
+  --color-bg: #FAF6EE;
+  --color-bg-alt: #F3EBD8;
+  --color-surface: #FFFDF9;
+  --color-surface-subtle: #F7F1E3;
+  --color-ink: #1C1917;
+  --color-ink-muted: #57534E;
+  --color-ink-subtle: #78716C;
+  --color-border: #D9CCB8;
+  --color-border-strong: #BDA98E;
+
+  --color-vermilion: #9F2B2B;
+  --color-vermilion-hover: #7F1D1D;
+  --color-vermilion-soft: rgba(159, 43, 43, 0.08);
+  --color-ochre: #92400E;
+  --color-ochre-soft: rgba(146, 64, 14, 0.1);
+  --color-indigo: #1E3A5F;
+  --color-indigo-soft: #EFF6FF;
+
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body: 'Be Vietnam Pro', 'Segoe UI', 'Roboto', 'Noto Sans', -apple-system, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 2px 10px rgba(44, 32, 20, 0.05);
+  --shadow-md: 0 12px 32px rgba(44, 32, 20, 0.09);
+
+  --container: 1120px;
+  --transition: 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(146, 64, 14, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 88% 18%, rgba(159, 43, 43, 0.04) 0%, transparent 38%);
+  color: var(--color-ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--color-vermilion);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--color-vermilion);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  z-index: 100;
+  border-radius: 0 0 var(--radius-sm) 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header & Navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 246, 238, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-seal {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--color-vermilion);
+  border-radius: 6px;
+  color: var(--color-vermilion);
+  background: var(--color-vermilion-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.brand-year {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-subtle);
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 13px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--color-vermilion);
+  background: var(--color-vermilion-soft);
+}
+
+/* Hero */
+.hero {
+  padding: 72px 0 64px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-vermilion);
+  margin-bottom: 16px;
+}
+
+.eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-vermilion);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  margin: 0;
+  color: var(--color-ink);
+  line-height: 1.15;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 3.85rem);
+  font-weight: 700;
+  margin-bottom: 18px;
+  letter-spacing: -0.01em;
+}
+
+.hero-lead {
+  font-size: 17px;
+  color: var(--color-ink-muted);
+  margin: 0 0 28px;
+  max-width: 58ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 14.5px;
+  font-weight: 600;
+  border: 1.5px solid transparent;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.btn-primary {
+  background: var(--color-vermilion);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--color-vermilion-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-color: var(--color-border-strong);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-vermilion);
+  color: var(--color-vermilion);
+}
+
+.btn-sm {
+  min-height: 40px;
+  padding: 7px 14px;
+  font-size: 13.5px;
+}
+
+.hero-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 13.5px;
+  color: var(--color-ink-subtle);
+}
+
+.hero-pillars span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-card {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed rgba(146, 64, 14, 0.25);
+  border-radius: calc(var(--radius-lg) - 6px);
+  pointer-events: none;
+}
+
+.hero-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ochre);
+  margin-bottom: 14px;
+}
+
+.hero-card-quote {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--color-ink);
+  margin: 0 0 18px;
+}
+
+.hero-card-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 16px;
+}
+
+.fact-box {
+  background: var(--color-surface-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.fact-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-ink-subtle);
+}
+
+.fact-val {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-top: 2px;
+}
+
+/* Sections */
+.section {
+  padding: 68px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-alt {
+  background: rgba(243, 235, 216, 0.45);
+}
+
+.section-head {
+  max-width: 680px;
+  margin-bottom: 34px;
+}
+
+.section-head h2 {
+  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 15.5px;
+}
+
+/* Cards Grid */
+.cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.editorial-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--color-ochre-soft);
+  color: var(--color-ochre);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.editorial-card h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.editorial-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--color-ink-muted);
+}
+
+/* Tabs */
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.tab-btn {
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.tab-btn:hover {
+  border-color: var(--color-vermilion);
+  color: var(--color-vermilion);
+}
+
+.tab-btn[aria-selected="true"] {
+  background: var(--color-vermilion);
+  border-color: var(--color-vermilion);
+  color: #FFFFFF;
+}
+
+.region-panel {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.region-panel[hidden] {
+  display: none;
+}
+
+.region-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.region-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ochre);
+  background: var(--color-ochre-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.region-panel h3 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.region-panel p {
+  color: var(--color-ink-muted);
+  margin: 0 0 16px;
+  font-size: 15px;
+}
+
+.detail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.detail-list li {
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font-size: 14px;
+}
+
+.detail-list strong {
+  color: var(--color-ink);
+}
+
+/* Character Builder */
+.builder-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.form-card, .preview-card {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--color-ink-subtle);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  font-size: 14px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.field textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--color-vermilion);
+  box-shadow: 0 0 0 3px var(--color-vermilion-soft);
+  outline: none;
+}
+
+.preview-card {
+  position: sticky;
+  top: 86px;
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.preview-header h3 {
+  font-size: 22px;
+}
+
+.profile-output {
+  background: #F7F3EA;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.8px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--color-ink);
+  max-height: 440px;
+  overflow-y: auto;
+  margin: 0 0 16px;
+}
+
+.preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Commands & Live HTML Previews */
+.commands-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.table-wrap {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+}
+
+.cmd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.cmd-table th,
+.cmd-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+.cmd-table th {
+  background: var(--color-surface-subtle);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-ink-subtle);
+}
+
+.cmd-table tr:last-child td {
+  border-bottom: none;
+}
+
+.cmd-code {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--color-vermilion);
+  background: var(--color-vermilion-soft);
+  padding: 2px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.demo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.demo-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-subtle);
+  margin-bottom: 6px;
+}
+
+/* Exact Google AI Studio HTML Preview Styles (.pcnx-*) */
+.pcnx-sys-banner {
+  font-family: 'Segoe UI', 'Roboto', 'Noto Sans', sans-serif;
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-left: 4px solid #1E3A5F;
+  border-radius: 12px;
+  padding: 12px 15px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  color: #0F172A;
+  line-height: 1.5;
+}
+
+.pcnx-sys-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #1E3A5F;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.pcnx-sys-tag {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.pcnx-sys-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 3px;
+  color: #0F172A;
+}
+
+.pcnx-sys-txt {
+  font-size: 12.5px;
+  color: #475569;
+  margin: 0;
+}
+
+.pcnx-card {
+  font-family: 'Segoe UI', 'Roboto', 'Noto Sans', sans-serif;
+  width: 100%;
+  background: #FAF6EE;
+  border: 1.5px solid #C8B69E;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(44, 32, 20, 0.1);
+  color: #1C1917;
+  line-height: 1.5;
+}
+
+.pcnx-card input[type="radio"] {
+  display: none;
+}
+
+.pcnx-hd {
+  background: #F3EBD8;
+  border-bottom: 1px solid #D6C7B2;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.pcnx-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1C1917;
+}
+
+.pcnx-sub {
+  font-size: 11.5px;
+  color: #78716C;
+  margin-top: 2px;
+}
+
+.pcnx-seal {
+  border: 1.5px solid #9F2B2B;
+  color: #9F2B2B;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  background: rgba(159, 43, 43, 0.05);
+  white-space: nowrap;
+}
+
+.pcnx-tabs {
+  display: flex;
+  background: #F7F1E3;
+  border-bottom: 1px solid #D6C7B2;
+  padding: 6px 10px 0;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pcnx-tabs label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #57534E;
+  padding: 7px 12px;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-bottom: none;
+}
+
+#pcnx-demo-1:checked ~ .pcnx-tabs label[for="pcnx-demo-1"],
+#pcnx-demo-2:checked ~ .pcnx-tabs label[for="pcnx-demo-2"],
+#pcnx-demo-3:checked ~ .pcnx-tabs label[for="pcnx-demo-3"] {
+  background: #FAF6EE;
+  color: #9F2B2B;
+  border-color: #D6C7B2;
+  font-weight: 700;
+}
+
+.pcnx-body {
+  padding: 14px 16px;
+}
+
+.pcnx-pane {
+  display: none;
+}
+
+#pcnx-demo-1:checked ~ .pcnx-body .pcnx-p1,
+#pcnx-demo-2:checked ~ .pcnx-body .pcnx-p2,
+#pcnx-demo-3:checked ~ .pcnx-body .pcnx-p3 {
+  display: block;
+}
+
+.pcnx-item {
+  background: #FFFDF9;
+  border: 1px solid #E5DAC8;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.pcnx-item:last-child {
+  margin-bottom: 0;
+}
+
+.pcnx-item summary {
+  font-weight: 700;
+  color: #92400E;
+  cursor: pointer;
+  list-style: none;
+}
+
+/* Transfer / Chuyển Sinh Section */
+.transfer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.prompt-box {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prompt-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.prompt-box h3 {
+  font-size: 21px;
+}
+
+.prompt-pre {
+  background: #F7F3EA;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 240px;
+  overflow-y: auto;
+  margin: 0;
+}
+
+/* Footer */
+.site-footer {
+  padding: 36px 0 48px;
+  color: var(--color-ink-subtle);
+  font-size: 13.5px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: var(--color-ink);
+  color: #FFFFFF;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 500;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+  z-index: 90;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-grid,
+  .region-grid,
+  .builder-grid,
+  .commands-grid,
+  .transfer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-card {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 0;
+  }
+
+  .nav-links {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .nav-links a {
+    white-space: nowrap;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  .hero {
+    padding: 44px 0 40px;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-card-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
@@ -548,6 +1572,172 @@ Dưới đây là toàn bộ HỒ SƠ KÝ ỨC 10 mục từ phòng trò chuyệ
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script>
+(function () {
+  'use strict';
+
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove('is-visible');
+    }, 2400);
+  }
+
+  async function copyText(text, successMsg) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg);
+        return;
+      }
+    } catch (_) {
+      // Fall back to textarea copy below (needed for file:// previews)
+    }
+
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.left = '-9999px';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      document.execCommand('copy');
+      showToast(successMsg);
+    } catch (_) {
+      showToast('Không thể sao chép tự động — bạn hãy bôi đen và nhấn Ctrl+C nhé.');
+    }
+    document.body.removeChild(area);
+  }
+
+  // 1. Accessible Region Tabs
+  const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
+  tabButtons.forEach((btn, index) => {
+    btn.addEventListener('click', () => activateTab(btn));
+    btn.addEventListener('keydown', (event) => {
+      let nextIndex = null;
+      if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabButtons.length;
+      if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
+      if (nextIndex !== null) {
+        event.preventDefault();
+        tabButtons[nextIndex].focus();
+        activateTab(tabButtons[nextIndex]);
+      }
+    });
+  });
+
+  function activateTab(activeBtn) {
+    tabButtons.forEach((btn) => {
+      const isCurrent = btn === activeBtn;
+      btn.setAttribute('aria-selected', String(isCurrent));
+      const panelId = btn.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      if (panel) panel.hidden = !isCurrent;
+    });
+  }
+
+  // 2. Live Character Profile Builder
+  const form = document.getElementById('profile-form');
+  const outputEl = document.getElementById('profile-output');
+  const btnSample = document.getElementById('btn-sample');
+  const btnCopyProfile = document.getElementById('btn-copy-profile');
+  const btnResetProfile = document.getElementById('btn-reset-profile');
+
+  const fields = {
+    mode: document.getElementById('f-mode'),
+    name: document.getElementById('f-name'),
+    ageGender: document.getElementById('f-age-gender'),
+    region: document.getElementById('f-region'),
+    background: document.getElementById('f-background'),
+    appearance: document.getElementById('f-appearance'),
+    personality: document.getElementById('f-personality'),
+    knowledge: document.getElementById('f-knowledge'),
+    items: document.getElementById('f-items'),
+    goal: document.getElementById('f-goal'),
+    secret: document.getElementById('f-secret')
+  };
+
+  function val(el, fallback) {
+    if (!el) return fallback;
+    const trimmed = (el.value || '').trim();
+    return trimmed ? trimmed : fallback;
+  }
+
+  function renderProfile() {
+    if (!outputEl) return;
+    const lines = [
+      '[HỒ SƠ NHÂN VẬT — PHỐ CŨ NĂM XƯA 1902]',
+      `- Kiểu xuyên không: ${val(fields.mode, 'Xuyên vào thân xác người năm 1902')}`,
+      `- Tên nhân vật: ${val(fields.name, '[Chưa điền]')}`,
+      `- Tuổi / Giới tính: ${val(fields.ageGender, '[Chưa điền]')}`,
+      `- Vùng đất bắt đầu: ${val(fields.region, 'Hà Nội — 36 Phố Phường & Phố Tây')}`,
+      `- Xuất thân / Hoàn cảnh ban đầu: ${val(fields.background, '[Tự do theo vùng đất]')}`,
+      `- Ngoại hình & Trang phục ban đầu: ${val(fields.appearance, '[Gọn gàng, hợp thời 1902]')}`,
+      `- Tính cách & Cách nói chuyện: ${val(fields.personality, '[Chưa điền]')}`,
+      `- Kiến thức / Nghề nghiệp hiện đại sở trường: ${val(fields.knowledge, '[Chưa điền]')}`,
+      `- Vật dụng hiện đại mang theo: ${val(fields.items, 'Không mang theo')}`,
+      `- Mong muốn bước đầu ở năm 1902: ${val(fields.goal, '[Khám phá và ổn định cuộc sống]')}`,
+      `- Bí mật riêng (người năm 1902 không tự biết): ${val(fields.secret, 'Không có')}`
+    ];
+    outputEl.textContent = lines.join('\n');
+  }
+
+  if (form) {
+    form.addEventListener('input', renderProfile);
+    form.addEventListener('change', renderProfile);
+  }
+
+  if (btnSample) {
+    btnSample.addEventListener('click', () => {
+      fields.mode.value = 'Xuyên vào thân xác người năm 1902';
+      fields.name.value = 'Trần Minh Khuê';
+      fields.ageGender.value = '24 tuổi · Nữ';
+      fields.region.value = 'Hà Nội — 36 Phố Phường & Phố Tây';
+      fields.background.value = 'Con gái chủ tiệm trà nhỏ ở cuối phố Hàng Đào đang vắng khách';
+      fields.appearance.value = 'Tóc vấn gọn, mặc áo dài ngũ thân màu nâu non, đeo khăn tay vải mộc';
+      fields.personality.value = 'Điềm đạm, tinh ý, ăn nói nhỏ nhẹ nhưng tính toán buôn bán rất sắc sảo';
+      fields.knowledge.value = 'Pha chế trà & làm bánh, ghi chép sổ sách rõ ràng, vệ sinh ẩm thực hiện đại';
+      fields.items.value = '1 cuốn sổ tay nhỏ và 1 chiếc bật lửa ga còn khoảng nửa bình';
+      fields.goal.value = 'Gây dựng lại tiệm trà gia đình, sống chậm giữa Hà Nội 1902 và tìm manh mối về lý do xuyên về đây';
+      fields.secret.value = 'Từng là chủ một tiệm trà nhỏ ở thế kỷ 21; trong túi áo luôn giấu một tấm ảnh cũ bị nhòe góc';
+      renderProfile();
+      showToast('Đã điền mẫu gợi ý — bạn có thể chỉnh lại theo ý mình.');
+    });
+  }
+
+  if (btnCopyProfile) {
+    btnCopyProfile.addEventListener('click', () => {
+      copyText(outputEl.textContent, 'Đã sao chép Hồ Sơ Nhân Vật!');
+    });
+  }
+
+  if (btnResetProfile) {
+    btnResetProfile.addEventListener('click', () => {
+      if (form) form.reset();
+      renderProfile();
+      showToast('Đã làm mới biểu mẫu.');
+    });
+  }
+
+  // 3. Copy buttons for Chuyển Sinh prompts
+  document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-copy-target');
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      if (targetEl) {
+        copyText(targetEl.textContent, 'Đã sao chép mẫu nối tiếp phòng chat!');
+      }
+    });
+  });
+
+  renderProfile();
+})();
+  </script>
 </body>
 </html>
