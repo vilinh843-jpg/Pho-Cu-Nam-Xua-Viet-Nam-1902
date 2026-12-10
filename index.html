@@ -1,1166 +1,1179 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Phố Cũ Năm Xưa (1902) — Cẩm Nang Thế Giới Mở Thuần Nhập Vai</title>
-  <meta name="description" content="Khám phá bối cảnh Việt Nam năm 1902, tạo hồ sơ nhân vật xuyên về quá khứ và xem hướng dẫn nhập vai tự do cho Phố Cũ Năm Xưa." />
+  <meta name="description"
+    content="Khám phá bối cảnh Việt Nam năm 1902, tạo hồ sơ nhân vật xuyên về quá khứ và xem hướng dẫn nhập vai tự do cho Phố Cũ Năm Xưa." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet" />
   <style>
-/* Phố Cũ Năm Xưa (1902) — Cổ Phong Việt Nam & Báo Chí Tiền Chiến (Giấy Dó · Mực Tàu · Sơn Mài · Ấn Triện) */
-:root {
-  --color-bg: #EDE0C8;
-  --color-bg-alt: #E3D2B4;
-  --color-surface: #F6ECD9;
-  --color-surface-card: #FBF4E6;
-  --color-surface-subtle: #EAE0CA;
-
-  --color-ink: #231811;
-  --color-ink-muted: #4E3B2C;
-  --color-ink-subtle: #6E5845;
-  --color-border: #BFA886;
-  --color-border-strong: #8F7350;
-
-  --color-vermilion: #8B221D;
-  --color-vermilion-hover: #6E1814;
-  --color-vermilion-soft: rgba(139, 34, 29, 0.09);
-  --color-lacquer: #362217;
-  --color-brass: #946B2D;
-  --color-brass-soft: rgba(148, 107, 45, 0.12);
-  --color-indigo: #1E3A5F;
-
-  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
-  --font-serif: 'Noto Serif', 'Times New Roman', serif;
-  --font-ui: 'Be Vietnam Pro', 'Segoe UI', 'Roboto', 'Noto Sans', sans-serif;
-
-  --radius-sm: 3px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
-  --shadow-paper: 0 3px 12px rgba(42, 26, 14, 0.08), inset 0 0 24px rgba(148, 107, 45, 0.06);
-  --shadow-deep: 0 14px 36px rgba(35, 24, 17, 0.14), inset 0 0 28px rgba(148, 107, 45, 0.08);
-
-  --container: 1100px;
-  --transition: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  font-size: 16px;
-}
-
-body {
-  margin: 0;
-  font-family: var(--font-serif);
-  background-color: var(--color-bg);
-  background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(251, 244, 230, 0.65) 0%, transparent 62%),
-    radial-gradient(circle at 8% 20%, rgba(148, 107, 45, 0.09) 0%, transparent 45%),
-    radial-gradient(circle at 92% 75%, rgba(139, 34, 29, 0.06) 0%, transparent 45%),
-    repeating-linear-gradient(
-      0deg,
-      rgba(54, 34, 23, 0.015) 0px,
-      rgba(54, 34, 23, 0.015) 1px,
-      transparent 1px,
-      transparent 28px
-    );
-  color: var(--color-ink);
-  line-height: 1.72;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-
-img, svg {
-  display: block;
-  max-width: 100%;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button, input, select, textarea {
-  font: inherit;
-  color: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-:focus-visible {
-  outline: 2.5px solid var(--color-vermilion);
-  outline-offset: 2px;
-}
-
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  background: var(--color-vermilion);
-  color: #FBF4E6;
-  padding: 10px 16px;
-  z-index: 100;
-}
-
-.skip-link:focus {
-  left: 0;
-}
-
-.container {
-  width: 100%;
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-/* Antique Newspaper Masthead Strip */
-.masthead-strip {
-  background: var(--color-lacquer);
-  color: #E8D9BF;
-  font-family: var(--font-ui);
-  font-size: 11.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  border-bottom: 2px solid var(--color-brass);
-}
-
-.masthead-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 7px 0;
-}
-
-/* Header & Navigation */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(242, 231, 211, 0.96);
-  backdrop-filter: blur(8px);
-  border-bottom: 3px double var(--color-border-strong);
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 70px;
-  gap: 16px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-seal {
-  width: 40px;
-  height: 40px;
-  border: 2px solid var(--color-vermilion);
-  outline: 1px solid rgba(139, 34, 29, 0.45);
-  outline-offset: -4px;
-  border-radius: 2px;
-  color: var(--color-vermilion);
-  background: rgba(139, 34, 29, 0.06);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 17px;
-  letter-spacing: 0.04em;
-  flex-shrink: 0;
-  transform: rotate(-2deg);
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-}
-
-.brand-name {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--color-ink);
-}
-
-.brand-year {
-  font-family: var(--font-ui);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--color-ink-subtle);
-  text-transform: uppercase;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.nav-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 13px;
-  font-family: var(--font-ui);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
-  border-bottom: 2px solid transparent;
-  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
-}
-
-.nav-links a:hover {
-  color: var(--color-vermilion);
-  border-bottom-color: var(--color-vermilion);
-  background: var(--color-vermilion-soft);
-}
-
-/* Ornamental Divider */
-.ornament-rule {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--color-brass);
-  margin: 0 0 14px;
-  font-size: 12px;
-}
-
-.ornament-rule::before,
-.ornament-rule::after {
-  content: "";
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-border-strong), transparent);
-  flex: 1;
-  max-width: 72px;
-}
-
-.ornament-rule::before {
-  flex: 0 0 28px;
-  background: var(--color-vermilion);
-}
-
-/* Hero */
-.hero {
-  padding: 68px 0 64px;
-  border-bottom: 3px double var(--color-border-strong);
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.92fr);
-  gap: 44px;
-  align-items: center;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-ui);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-vermilion);
-  margin-bottom: 14px;
-}
-
-.eyebrow-dot {
-  width: 7px;
-  height: 7px;
-  transform: rotate(45deg);
-  background: var(--color-vermilion);
-}
-
-h1, h2, h3 {
-  font-family: var(--font-display);
-  margin: 0;
-  color: var(--color-ink);
-  line-height: 1.14;
-}
-
-.hero h1 {
-  font-size: clamp(2.55rem, 5vw, 4rem);
-  font-weight: 700;
-  margin-bottom: 18px;
-  letter-spacing: 0.005em;
-}
-
-.hero-lead {
-  font-size: 16.5px;
-  color: var(--color-ink-muted);
-  margin: 0 0 28px;
-  max-width: 56ch;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 26px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 46px;
-  padding: 10px 22px;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-ui);
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  border: 1.5px solid transparent;
-  transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
-}
-
-.btn-primary {
-  background: var(--color-vermilion);
-  color: #FBF4E6;
-  border-color: #6B1713;
-  box-shadow: inset 0 1px 0 rgba(255, 240, 220, 0.22), 0 3px 8px rgba(54, 24, 16, 0.18);
-}
-
-.btn-primary:hover {
-  background: var(--color-vermilion-hover);
-  transform: translateY(-1px);
-}
-
-.btn-secondary {
-  background: var(--color-surface-card);
-  color: var(--color-lacquer);
-  border-color: var(--color-border-strong);
-  box-shadow: inset 0 0 0 1px rgba(255, 250, 240, 0.6);
-}
-
-.btn-secondary:hover {
-  border-color: var(--color-vermilion);
-  color: var(--color-vermilion);
-  background: var(--color-surface);
-}
-
-.btn-sm {
-  min-height: 40px;
-  padding: 7px 14px;
-  font-size: 12px;
-}
-
-.hero-pillars {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 20px;
-  font-family: var(--font-ui);
-  font-size: 13px;
-  color: var(--color-ink-subtle);
-  padding-top: 14px;
-  border-top: 1px solid var(--color-border);
-}
-
-.hero-pillars span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-/* Classical Woodblock Framed Card */
-.hero-card {
-  background: var(--color-surface-card);
-  border: 2px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  padding: 28px 26px;
-  box-shadow: var(--shadow-deep);
-  position: relative;
-}
-
-.hero-card::before {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  border: 1px solid rgba(143, 115, 80, 0.55);
-  pointer-events: none;
-}
-
-.hero-card::after {
-  content: "NHÂM DẦN · 1902";
-  position: absolute;
-  top: 16px;
-  right: 18px;
-  font-family: var(--font-ui);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--color-vermilion);
-  border: 1.5px solid var(--color-vermilion);
-  padding: 2px 7px;
-  background: rgba(139, 34, 29, 0.05);
-  transform: rotate(2deg);
-}
-
-.hero-card-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--font-ui);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-brass);
-  margin-bottom: 16px;
-  padding-right: 124px;
-}
-
-.hero-card-quote {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-style: italic;
-  line-height: 1.45;
-  color: var(--color-ink);
-  margin: 0 0 20px;
-  padding-left: 14px;
-  border-left: 3px solid var(--color-vermilion);
-}
-
-.hero-card-facts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  border-top: 1px double var(--color-border-strong);
-  padding-top: 16px;
-}
-
-.fact-box {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-}
-
-.fact-label {
-  font-family: var(--font-ui);
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-ink-subtle);
-}
-
-.fact-val {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--color-ink);
-  margin-top: 3px;
-}
-
-/* Sections */
-.section {
-  padding: 68px 0;
-  border-bottom: 3px double var(--color-border);
-}
-
-.section-alt {
-  background: rgba(227, 210, 180, 0.48);
-}
-
-.section-head {
-  max-width: 700px;
-  margin-bottom: 34px;
-}
-
-.section-head h2 {
-  font-size: clamp(2rem, 3.4vw, 2.75rem);
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-
-.section-head p {
-  margin: 0;
-  color: var(--color-ink-muted);
-  font-size: 15.5px;
-}
-
-/* Cards Grid */
-.cards-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.editorial-card {
-  background: var(--color-surface-card);
-  border: 1.5px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  padding: 24px 22px;
-  box-shadow: var(--shadow-paper);
-  position: relative;
-}
-
-.editorial-card::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(191, 168, 134, 0.45);
-  pointer-events: none;
-}
-
-.card-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 2px;
-  border: 1px solid var(--color-brass);
-  background: var(--color-brass-soft);
-  color: var(--color-lacquer);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 14px;
-}
-
-.editorial-card h3 {
-  font-size: 24px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-.editorial-card p {
-  margin: 0;
-  font-size: 14.5px;
-  color: var(--color-ink-muted);
-}
-
-/* Ledger Tabs */
-.tab-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: -1px;
-  position: relative;
-  z-index: 2;
-}
-
-.tab-btn {
-  min-height: 44px;
-  padding: 10px 18px;
-  border-radius: 4px 4px 0 0;
-  border: 1.5px solid var(--color-border-strong);
-  border-bottom: 1.5px solid var(--color-border-strong);
-  background: var(--color-surface-subtle);
-  color: var(--color-ink-muted);
-  font-family: var(--font-ui);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
-}
-
-.tab-btn:hover {
-  color: var(--color-vermilion);
-  background: var(--color-surface);
-}
-
-.tab-btn[aria-selected="true"] {
-  background: var(--color-surface-card);
-  border-color: var(--color-border-strong);
-  border-top: 3px solid var(--color-vermilion);
-  border-bottom-color: var(--color-surface-card);
-  color: var(--color-vermilion);
-  font-weight: 700;
-}
-
-.region-panel {
-  background: var(--color-surface-card);
-  border: 1.5px solid var(--color-border-strong);
-  border-radius: 0 4px 4px 4px;
-  padding: 30px 28px;
-  box-shadow: var(--shadow-paper);
-  position: relative;
-}
-
-.region-panel[hidden] {
-  display: none;
-}
-
-.region-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
-  gap: 28px;
-  align-items: start;
-}
-
-.region-tag {
-  display: inline-block;
-  font-family: var(--font-ui);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-vermilion);
-  border: 1px solid rgba(139, 34, 29, 0.45);
-  background: var(--color-vermilion-soft);
-  padding: 3px 10px;
-  border-radius: 2px;
-  margin-bottom: 12px;
-}
-
-.region-panel h3 {
-  font-size: 30px;
-  margin-bottom: 10px;
-}
-
-.region-panel p {
-  color: var(--color-ink-muted);
-  margin: 0 0 16px;
-  font-size: 15px;
-}
-
-.detail-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-}
-
-.detail-list li {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-left: 3px solid var(--color-brass);
-  border-radius: 2px;
-  padding: 12px 14px;
-  font-size: 14px;
-}
-
-.detail-list strong {
-  color: var(--color-ink);
-}
-
-/* Character Builder */
-.builder-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: 28px;
-  align-items: start;
-}
-
-.form-card, .preview-card {
-  background: var(--color-surface-card);
-  border: 1.5px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  padding: 26px 24px;
-  box-shadow: var(--shadow-paper);
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.field-full {
-  grid-column: 1 / -1;
-}
-
-.field label {
-  font-family: var(--font-ui);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--color-lacquer);
-}
-
-.field-hint {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  color: var(--color-ink-subtle);
-}
-
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 12px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 2px;
-  background: #FFFDF8;
-  font-family: var(--font-ui);
-  font-size: 13.8px;
-  transition: border-color var(--transition), box-shadow var(--transition);
-}
-
-.field textarea {
-  min-height: 76px;
-  resize: vertical;
-}
-
-.field input:focus,
-.field select:focus,
-.field textarea:focus {
-  border-color: var(--color-vermilion);
-  box-shadow: 0 0 0 3px var(--color-vermilion-soft);
-  outline: none;
-}
-
-.preview-card {
-  position: sticky;
-  top: 86px;
-}
-
-.preview-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px double var(--color-border-strong);
-}
-
-.preview-header h3 {
-  font-size: 24px;
-}
-
-.profile-output {
-  background: #F4EAD6;
-  background-image: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 23px,
-    rgba(143, 115, 80, 0.14) 24px
-  );
-  border: 1px solid var(--color-border-strong);
-  border-radius: 2px;
-  padding: 16px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12.6px;
-  line-height: 24px;
-  white-space: pre-wrap;
-  word-break: break-word;
-  color: var(--color-ink);
-  max-height: 440px;
-  overflow-y: auto;
-  margin: 0 0 16px;
-}
-
-.preview-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-/* Commands & Live HTML Previews */
-.commands-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 28px;
-  align-items: start;
-}
-
-.table-wrap {
-  background: var(--color-surface-card);
-  border: 1.5px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  overflow-x: auto;
-  box-shadow: var(--shadow-paper);
-}
-
-.cmd-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-}
-
-.cmd-table th,
-.cmd-table td {
-  padding: 12px 14px;
-  text-align: left;
-  border-bottom: 1px solid var(--color-border);
-  vertical-align: top;
-}
-
-.cmd-table th {
-  background: var(--color-lacquer);
-  color: #F6ECD9;
-  font-family: var(--font-ui);
-  font-size: 11.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.cmd-table tr:last-child td {
-  border-bottom: none;
-}
-
-.cmd-code {
-  display: inline-block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--color-vermilion);
-  background: var(--color-vermilion-soft);
-  border: 1px solid rgba(139, 34, 29, 0.25);
-  padding: 2px 7px;
-  border-radius: 2px;
-  white-space: nowrap;
-}
-
-.demo-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.demo-label {
-  font-family: var(--font-ui);
-  font-size: 11.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-ink-subtle);
-  margin-bottom: 7px;
-}
-
-/* Markdown Milestone Notice Preview */
-.milestone-quote {
-  background: var(--color-surface-card);
-  border: 1px solid var(--color-border);
-  border-left: 4px solid var(--color-vermilion);
-  border-radius: 2px;
-  padding: 13px 16px;
-  font-size: 13.8px;
-  line-height: 1.6;
-  color: var(--color-ink);
-  box-shadow: var(--shadow-paper);
-}
-
-.milestone-quote-hd {
-  font-family: var(--font-ui);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-vermilion);
-  margin-bottom: 4px;
-}
-
-.pcnx-card {
-  font-family: 'Segoe UI', 'Roboto', 'Noto Sans', sans-serif;
-  width: 100%;
-  background: #FAF6EE;
-  border: 1.5px solid #C8B69E;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 10px 28px rgba(44, 32, 20, 0.12);
-  color: #1C1917;
-  line-height: 1.5;
-}
-
-.pcnx-card input[type="radio"] {
-  display: none;
-}
-
-.pcnx-hd {
-  background: #F3EBD8;
-  border-bottom: 1px solid #D6C7B2;
-  padding: 12px 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-
-.pcnx-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: #1C1917;
-}
-
-.pcnx-sub {
-  font-size: 11.5px;
-  color: #78716C;
-  margin-top: 2px;
-}
-
-.pcnx-seal {
-  border: 1.5px solid #9F2B2B;
-  color: #9F2B2B;
-  font-size: 10.5px;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 3px;
-  letter-spacing: 0.05em;
-  background: rgba(159, 43, 43, 0.05);
-  white-space: nowrap;
-}
-
-.pcnx-tabs {
-  display: flex;
-  background: #F7F1E3;
-  border-bottom: 1px solid #D6C7B2;
-  padding: 6px 10px 0;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.pcnx-tabs label {
-  font-size: 12px;
-  font-weight: 600;
-  color: #57534E;
-  padding: 7px 12px;
-  border-radius: 6px 6px 0 0;
-  cursor: pointer;
-  border: 1px solid transparent;
-  border-bottom: none;
-}
-
-#pcnx-demo-1:checked ~ .pcnx-tabs label[for="pcnx-demo-1"],
-#pcnx-demo-2:checked ~ .pcnx-tabs label[for="pcnx-demo-2"],
-#pcnx-demo-3:checked ~ .pcnx-tabs label[for="pcnx-demo-3"] {
-  background: #FAF6EE;
-  color: #9F2B2B;
-  border-color: #D6C7B2;
-  font-weight: 700;
-}
-
-.pcnx-body {
-  padding: 14px 16px;
-}
-
-.pcnx-pane {
-  display: none;
-}
-
-#pcnx-demo-1:checked ~ .pcnx-body .pcnx-p1,
-#pcnx-demo-2:checked ~ .pcnx-body .pcnx-p2,
-#pcnx-demo-3:checked ~ .pcnx-body .pcnx-p3 {
-  display: block;
-}
-
-.pcnx-item {
-  background: #FFFDF9;
-  border: 1px solid #E5DAC8;
-  border-radius: 6px;
-  padding: 10px 12px;
-  margin-bottom: 8px;
-  font-size: 13px;
-}
-
-.pcnx-item:last-child {
-  margin-bottom: 0;
-}
-
-.pcnx-item summary {
-  font-weight: 700;
-  color: #92400E;
-  cursor: pointer;
-  list-style: none;
-}
-
-/* Transfer / Chuyển Sinh Section */
-.transfer-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.prompt-box {
-  background: var(--color-surface-card);
-  border: 1.5px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  padding: 22px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  box-shadow: var(--shadow-paper);
-}
-
-.prompt-box-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.prompt-box h3 {
-  font-size: 22px;
-}
-
-.prompt-pre {
-  background: #F4EAD6;
-  border: 1px solid var(--color-border);
-  border-radius: 2px;
-  padding: 14px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12px;
-  line-height: 1.58;
-  white-space: pre-wrap;
-  word-break: break-word;
-  max-height: 240px;
-  overflow-y: auto;
-  margin: 0;
-}
-
-/* Footer */
-.site-footer {
-  background: var(--color-lacquer);
-  color: #DFCBB0;
-  padding: 32px 0 42px;
-  font-family: var(--font-ui);
-  font-size: 13px;
-  border-top: 3px double var(--color-brass);
-}
-
-.site-footer strong {
-  color: #FBF4E6;
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.site-footer a:hover {
-  color: #FBF4E6;
-  text-decoration: underline;
-}
-
-/* Toast */
-.toast {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  background: var(--color-lacquer);
-  color: #FBF4E6;
-  border: 1px solid var(--color-brass);
-  padding: 12px 18px;
-  border-radius: 3px;
-  font-family: var(--font-ui);
-  font-size: 13px;
-  font-weight: 500;
-  box-shadow: var(--shadow-deep);
-  opacity: 0;
-  transform: translateY(10px);
-  pointer-events: none;
-  transition: opacity var(--transition), transform var(--transition);
-  z-index: 90;
-}
-
-.toast.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Responsive */
-@media (max-width: 960px) {
-  .hero-grid,
-  .region-grid,
-  .builder-grid,
-  .commands-grid,
-  .transfer-grid,
-  .cards-3 {
-    grid-template-columns: 1fr;
-  }
-
-  .preview-card {
-    position: static;
-  }
-}
-
-@media (max-width: 680px) {
-  .container {
-    padding: 0 16px;
-  }
-
-  .header-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 12px 0;
-  }
-
-  .nav-links {
-    width: 100%;
-    overflow-x: auto;
-    padding-bottom: 2px;
-  }
-
-  .nav-links a {
-    white-space: nowrap;
-    padding: 8px 10px;
-    font-size: 12.5px;
-  }
-
-  .hero {
-    padding: 44px 0 40px;
-  }
-
-  .hero-card::after {
-    position: static;
-    display: inline-block;
-    margin-bottom: 10px;
-    transform: none;
-  }
-
-  .hero-card-meta {
-    padding-right: 0;
-  }
-
-  .section {
-    padding: 48px 0;
-  }
-
-  .form-grid,
-  .hero-card-facts {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
+    /* Phố Cũ Năm Xưa (1902) — Cổ Phong Việt Nam & Báo Chí Tiền Chiến (Giấy Dó · Mực Tàu · Sơn Mài · Ấn Triện) */
+    :root {
+      --color-bg: #EDE0C8;
+      --color-bg-alt: #E3D2B4;
+      --color-surface: #F6ECD9;
+      --color-surface-card: #FBF4E6;
+      --color-surface-subtle: #EAE0CA;
+
+      --color-ink: #231811;
+      --color-ink-muted: #4E3B2C;
+      --color-ink-subtle: #6E5845;
+      --color-border: #BFA886;
+      --color-border-strong: #8F7350;
+
+      --color-vermilion: #8B221D;
+      --color-vermilion-hover: #6E1814;
+      --color-vermilion-soft: rgba(139, 34, 29, 0.09);
+      --color-lacquer: #362217;
+      --color-brass: #946B2D;
+      --color-brass-soft: rgba(148, 107, 45, 0.12);
+      --color-indigo: #1E3A5F;
+
+      --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+      --font-serif: 'Noto Serif', 'Times New Roman', serif;
+      --font-ui: 'Be Vietnam Pro', 'Segoe UI', 'Roboto', 'Noto Sans', sans-serif;
+
+      --radius-sm: 3px;
+      --radius-md: 4px;
+      --radius-lg: 6px;
+      --shadow-paper: 0 3px 12px rgba(42, 26, 14, 0.08), inset 0 0 24px rgba(148, 107, 45, 0.06);
+      --shadow-deep: 0 14px 36px rgba(35, 24, 17, 0.14), inset 0 0 28px rgba(148, 107, 45, 0.08);
+
+      --container: 1100px;
+      --transition: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-serif);
+      background-color: var(--color-bg);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(251, 244, 230, 0.65) 0%, transparent 62%),
+        radial-gradient(circle at 8% 20%, rgba(148, 107, 45, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 92% 75%, rgba(139, 34, 29, 0.06) 0%, transparent 45%),
+        repeating-linear-gradient(0deg,
+          rgba(54, 34, 23, 0.015) 0px,
+          rgba(54, 34, 23, 0.015) 1px,
+          transparent 1px,
+          transparent 28px);
+      color: var(--color-ink);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--color-vermilion);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--color-vermilion);
+      color: #FBF4E6;
+      padding: 10px 16px;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Antique Newspaper Masthead Strip */
+    .masthead-strip {
+      background: var(--color-lacquer);
+      color: #E8D9BF;
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom: 2px solid var(--color-brass);
+    }
+
+    .masthead-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 7px 0;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(242, 231, 211, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px double var(--color-border-strong);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-seal {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--color-vermilion);
+      outline: 1px solid rgba(139, 34, 29, 0.45);
+      outline-offset: -4px;
+      border-radius: 2px;
+      color: var(--color-vermilion);
+      background: rgba(139, 34, 29, 0.06);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+      transform: rotate(-2deg);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--color-ink);
+    }
+
+    .brand-year {
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--color-ink-subtle);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 13px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-ink-muted);
+      border-bottom: 2px solid transparent;
+      transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--color-vermilion);
+      border-bottom-color: var(--color-vermilion);
+      background: var(--color-vermilion-soft);
+    }
+
+    /* Ornamental Divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--color-brass);
+      margin: 0 0 14px;
+      font-size: 12px;
+    }
+
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-border-strong), transparent);
+      flex: 1;
+      max-width: 72px;
+    }
+
+    .ornament-rule::before {
+      flex: 0 0 28px;
+      background: var(--color-vermilion);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 64px;
+      border-bottom: 3px double var(--color-border-strong);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.92fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-vermilion);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      background: var(--color-vermilion);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-display);
+      margin: 0;
+      color: var(--color-ink);
+      line-height: 1.14;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.55rem, 5vw, 4rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: 0.005em;
+    }
+
+    .hero-lead {
+      font-size: 16.5px;
+      color: var(--color-ink-muted);
+      margin: 0 0 28px;
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 22px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-ui);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1.5px solid transparent;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--color-vermilion);
+      color: #FBF4E6;
+      border-color: #6B1713;
+      box-shadow: inset 0 1px 0 rgba(255, 240, 220, 0.22), 0 3px 8px rgba(54, 24, 16, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-vermilion-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--color-surface-card);
+      color: var(--color-lacquer);
+      border-color: var(--color-border-strong);
+      box-shadow: inset 0 0 0 1px rgba(255, 250, 240, 0.6);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--color-vermilion);
+      color: var(--color-vermilion);
+      background: var(--color-surface);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 7px 14px;
+      font-size: 12px;
+    }
+
+    .hero-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--color-ink-subtle);
+      padding-top: 14px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .hero-pillars span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Classical Woodblock Framed Card */
+    .hero-card {
+      background: var(--color-surface-card);
+      border: 2px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-deep);
+      position: relative;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(143, 115, 80, 0.55);
+      pointer-events: none;
+    }
+
+    .hero-card::after {
+      content: "NHÂM DẦN · 1902";
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      font-family: var(--font-ui);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--color-vermilion);
+      border: 1.5px solid var(--color-vermilion);
+      padding: 2px 7px;
+      background: rgba(139, 34, 29, 0.05);
+      transform: rotate(2deg);
+    }
+
+    .hero-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-brass);
+      margin-bottom: 16px;
+      padding-right: 124px;
+    }
+
+    .hero-card-quote {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--color-ink);
+      margin: 0 0 20px;
+      padding-left: 14px;
+      border-left: 3px solid var(--color-vermilion);
+    }
+
+    .hero-card-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      border-top: 1px double var(--color-border-strong);
+      padding-top: 16px;
+    }
+
+    .fact-box {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .fact-label {
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-ink-subtle);
+    }
+
+    .fact-val {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--color-ink);
+      margin-top: 3px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 68px 0;
+      border-bottom: 3px double var(--color-border);
+    }
+
+    .section-alt {
+      background: rgba(227, 210, 180, 0.48);
+    }
+
+    .section-head {
+      max-width: 700px;
+      margin-bottom: 34px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 3.4vw, 2.75rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--color-ink-muted);
+      font-size: 15.5px;
+    }
+
+    /* Cards Grid */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .editorial-card {
+      background: var(--color-surface-card);
+      border: 1.5px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-paper);
+      position: relative;
+    }
+
+    .editorial-card::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(191, 168, 134, 0.45);
+      pointer-events: none;
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 2px;
+      border: 1px solid var(--color-brass);
+      background: var(--color-brass-soft);
+      color: var(--color-lacquer);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .editorial-card h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .editorial-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--color-ink-muted);
+    }
+
+    /* Ledger Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: -1px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 4px 4px 0 0;
+      border: 1.5px solid var(--color-border-strong);
+      border-bottom: 1.5px solid var(--color-border-strong);
+      background: var(--color-surface-subtle);
+      color: var(--color-ink-muted);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .tab-btn:hover {
+      color: var(--color-vermilion);
+      background: var(--color-surface);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--color-surface-card);
+      border-color: var(--color-border-strong);
+      border-top: 3px solid var(--color-vermilion);
+      border-bottom-color: var(--color-surface-card);
+      color: var(--color-vermilion);
+      font-weight: 700;
+    }
+
+    .region-panel {
+      background: var(--color-surface-card);
+      border: 1.5px solid var(--color-border-strong);
+      border-radius: 0 4px 4px 4px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow-paper);
+      position: relative;
+    }
+
+    .region-panel[hidden] {
+      display: none;
+    }
+
+    .region-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .region-tag {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-vermilion);
+      border: 1px solid rgba(139, 34, 29, 0.45);
+      background: var(--color-vermilion-soft);
+      padding: 3px 10px;
+      border-radius: 2px;
+      margin-bottom: 12px;
+    }
+
+    .region-panel h3 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .region-panel p {
+      color: var(--color-ink-muted);
+      margin: 0 0 16px;
+      font-size: 15px;
+    }
+
+    .detail-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .detail-list li {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-left: 3px solid var(--color-brass);
+      border-radius: 2px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+
+    .detail-list strong {
+      color: var(--color-ink);
+    }
+
+    /* Character Builder */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .form-card,
+    .preview-card {
+      background: var(--color-surface-card);
+      border: 1.5px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-lacquer);
+    }
+
+    .field-hint {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--color-ink-subtle);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--color-border-strong);
+      border-radius: 2px;
+      background: #FFFDF8;
+      font-family: var(--font-ui);
+      font-size: 13.8px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .field textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--color-vermilion);
+      box-shadow: 0 0 0 3px var(--color-vermilion-soft);
+      outline: none;
+    }
+
+    .preview-card {
+      position: sticky;
+      top: 86px;
+    }
+
+    .preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px double var(--color-border-strong);
+    }
+
+    .preview-header h3 {
+      font-size: 24px;
+    }
+
+    .profile-output {
+      background: #F4EAD6;
+      background-image: repeating-linear-gradient(0deg,
+          transparent,
+          transparent 23px,
+          rgba(143, 115, 80, 0.14) 24px);
+      border: 1px solid var(--color-border-strong);
+      border-radius: 2px;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.6px;
+      line-height: 24px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--color-ink);
+      max-height: 440px;
+      overflow-y: auto;
+      margin: 0 0 16px;
+    }
+
+    .preview-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Commands & Live HTML Previews */
+    .commands-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .table-wrap {
+      background: var(--color-surface-card);
+      border: 1.5px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .cmd-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .cmd-table th,
+    .cmd-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--color-border);
+      vertical-align: top;
+    }
+
+    .cmd-table th {
+      background: var(--color-lacquer);
+      color: #F6ECD9;
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .cmd-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cmd-code {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--color-vermilion);
+      background: var(--color-vermilion-soft);
+      border: 1px solid rgba(139, 34, 29, 0.25);
+      padding: 2px 7px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .demo-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .demo-label {
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-ink-subtle);
+      margin-bottom: 7px;
+    }
+
+    /* Markdown Milestone Notice Preview */
+    .milestone-quote {
+      background: var(--color-surface-card);
+      border: 1px solid var(--color-border);
+      border-left: 4px solid var(--color-vermilion);
+      border-radius: 2px;
+      padding: 13px 16px;
+      font-size: 13.8px;
+      line-height: 1.6;
+      color: var(--color-ink);
+      box-shadow: var(--shadow-paper);
+    }
+
+    .milestone-quote-hd {
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-vermilion);
+      margin-bottom: 4px;
+    }
+
+    .pcnx-card {
+      font-family: 'Segoe UI', 'Roboto', 'Noto Sans', sans-serif;
+      width: 100%;
+      background: #FAF6EE;
+      border: 1.5px solid #C8B69E;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(44, 32, 20, 0.12);
+      color: #1C1917;
+      line-height: 1.5;
+    }
+
+    .pcnx-card input[type="radio"] {
+      display: none;
+    }
+
+    .pcnx-hd {
+      background: #F3EBD8;
+      border-bottom: 1px solid #D6C7B2;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pcnx-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1C1917;
+    }
+
+    .pcnx-sub {
+      font-size: 11.5px;
+      color: #78716C;
+      margin-top: 2px;
+    }
+
+    .pcnx-seal {
+      border: 1.5px solid #9F2B2B;
+      color: #9F2B2B;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 3px;
+      letter-spacing: 0.05em;
+      background: rgba(159, 43, 43, 0.05);
+      white-space: nowrap;
+    }
+
+    .pcnx-tabs {
+      display: flex;
+      background: #F7F1E3;
+      border-bottom: 1px solid #D6C7B2;
+      padding: 6px 10px 0;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pcnx-tabs label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #57534E;
+      padding: 7px 12px;
+      border-radius: 6px 6px 0 0;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-bottom: none;
+    }
+
+    #pcnx-demo-1:checked~.pcnx-tabs label[for="pcnx-demo-1"],
+    #pcnx-demo-2:checked~.pcnx-tabs label[for="pcnx-demo-2"],
+    #pcnx-demo-3:checked~.pcnx-tabs label[for="pcnx-demo-3"] {
+      background: #FAF6EE;
+      color: #9F2B2B;
+      border-color: #D6C7B2;
+      font-weight: 700;
+    }
+
+    .pcnx-body {
+      padding: 14px 16px;
+    }
+
+    .pcnx-pane {
+      display: none;
+    }
+
+    #pcnx-demo-1:checked~.pcnx-body .pcnx-p1,
+    #pcnx-demo-2:checked~.pcnx-body .pcnx-p2,
+    #pcnx-demo-3:checked~.pcnx-body .pcnx-p3 {
+      display: block;
+    }
+
+    .pcnx-item {
+      background: #FFFDF9;
+      border: 1px solid #E5DAC8;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .pcnx-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .pcnx-item summary {
+      font-weight: 700;
+      color: #92400E;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    /* Transfer / Chuyển Sinh Section */
+    .transfer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .prompt-box {
+      background: var(--color-surface-card);
+      border: 1.5px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .prompt-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .prompt-box h3 {
+      font-size: 22px;
+    }
+
+    .prompt-pre {
+      background: #F4EAD6;
+      border: 1px solid var(--color-border);
+      border-radius: 2px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.58;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 240px;
+      overflow-y: auto;
+      margin: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--color-lacquer);
+      color: #DFCBB0;
+      padding: 32px 0 42px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      border-top: 3px double var(--color-brass);
+    }
+
+    .site-footer strong {
+      color: #FBF4E6;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .site-footer a:hover {
+      color: #FBF4E6;
+      text-decoration: underline;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--color-lacquer);
+      color: #FBF4E6;
+      border: 1px solid var(--color-brass);
+      padding: 12px 18px;
+      border-radius: 3px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-deep);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity var(--transition), transform var(--transition);
+      z-index: 90;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+
+      .hero-grid,
+      .region-grid,
+      .builder-grid,
+      .commands-grid,
+      .transfer-grid,
+      .cards-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+
+      .nav-links a {
+        white-space: nowrap;
+        padding: 8px 10px;
+        font-size: 12.5px;
+      }
+
+      .hero {
+        padding: 44px 0 40px;
+      }
+
+      .hero-card::after {
+        position: static;
+        display: inline-block;
+        margin-bottom: 10px;
+        transform: none;
+      }
+
+      .hero-card-meta {
+        padding-right: 0;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .form-grid,
+      .hero-card-facts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
+
 <body>
   <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
 
@@ -1204,29 +1217,49 @@ h1, h2, h3 {
           </div>
           <h1>Một sáng mùa thu năm 1902, bạn bước ra giữa phố cổ xưa.</h1>
           <p class="hero-lead">
-            Không bảng điểm, không tung xúc xắc, không phép thuật. Chỉ có nhịp sống giao thời sống động của Việt Nam đầu thế kỷ 20 — nơi bạn mang theo tri thức hiện đại để buôn bán, kết giao, sống chậm lại và tự viết nên câu chuyện của riêng mình.
+            Không bảng điểm, không tung xúc xắc, không phép thuật. Chỉ có nhịp sống giao thời sống động của Việt Nam đầu
+            thế kỷ 20 — nơi bạn mang theo tri thức hiện đại để buôn bán, kết giao, sống chậm lại và tự viết nên câu
+            chuyện của riêng mình.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#tao-ho-so">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
               Tạo hồ sơ nhân vật
             </a>
             <a class="btn btn-secondary" href="#vung-dat">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+                <line x1="9" y1="3" x2="9" y2="18" />
+                <line x1="15" y1="6" x2="15" y2="21" />
+              </svg>
               Khám phá 4 vùng đất
             </a>
           </div>
           <div class="hero-pillars">
             <span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
               Thuần nhập vai tự do
             </span>
             <span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
               Hiện thực giao thời 1902
             </span>
             <span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
               Thẻ thông báo &amp; Sổ tay cổ phong
             </span>
           </div>
@@ -1238,7 +1271,8 @@ h1, h2, h3 {
             <span>Bắc · Trung · Nam</span>
           </div>
           <p class="hero-card-quote">
-            “Tiếng chuông tàu điện leng keng vọng qua mái ngói thâm nâu Hàng Đào, hòa cùng mùi trà sen và hơi khói bốc lên từ gánh bún sớm bên hè phố.”
+            “Tiếng chuông tàu điện leng keng vọng qua mái ngói thâm nâu Hàng Đào, hòa cùng mùi trà sen và hơi khói bốc
+            lên từ gánh bún sớm bên hè phố.”
           </p>
           <div class="hero-card-facts">
             <div class="fact-box">
@@ -1272,38 +1306,52 @@ h1, h2, h3 {
           </div>
           <h2>Việt Nam năm 1902 — Nơi cái cũ và cái mới song hành</h2>
           <p>
-            Áo dài ngũ thân, khăn xếp, chữ Nho và chợ phiên vẫn hiện diện khắp nơi; nhưng tàu hỏa, đèn măng-xông, báo chữ Quốc ngữ và những tiệm chụp ảnh đã bắt đầu đổi thay nhịp sống.
+            Áo dài ngũ thân, khăn xếp, chữ Nho và chợ phiên vẫn hiện diện khắp nơi; nhưng tàu hỏa, đèn măng-xông, báo
+            chữ Quốc ngữ và những tiệm chụp ảnh đã bắt đầu đổi thay nhịp sống.
           </p>
         </div>
 
         <div class="cards-3">
           <article class="editorial-card">
             <div class="card-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
             </div>
             <h3>Hai cách bước vào quá khứ</h3>
             <p>
-              Bạn có thể chọn <strong>xuyên vào thân xác người năm 1902</strong> (có sẵn gia cảnh, người quen nhưng phải khéo giữ nếp) hoặc <strong>giữ nguyên thân xác hiện đại</strong> rơi về quá khứ, tự xoay xở từ hai bàn tay trắng.
+              Bạn có thể chọn <strong>xuyên vào thân xác người năm 1902</strong> (có sẵn gia cảnh, người quen nhưng phải
+              khéo giữ nếp) hoặc <strong>giữ nguyên thân xác hiện đại</strong> rơi về quá khứ, tự xoay xở từ hai bàn tay
+              trắng.
             </p>
           </article>
 
           <article class="editorial-card">
             <div class="card-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
             </div>
             <h3>Buôn bán, ẩm thực &amp; đời thường</h3>
             <p>
-              Kiến thức thế kỷ 21 phát huy tự nhiên nhất ở những điều gần gũi: công thức món ăn sạch ngon, cách bày hàng tinh tươm, sổ sách rõ ràng, xà phòng thơm tự nấu hay những bài báo Quốc ngữ sắc sảo.
+              Kiến thức thế kỷ 21 phát huy tự nhiên nhất ở những điều gần gũi: công thức món ăn sạch ngon, cách bày hàng
+              tinh tươm, sổ sách rõ ràng, xà phòng thơm tự nấu hay những bài báo Quốc ngữ sắc sảo.
             </p>
           </article>
 
           <article class="editorial-card">
             <div class="card-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+              </svg>
             </div>
             <h3>Tường lửa nhận thức thật</h3>
             <p>
-              Suy nghĩ thầm kín và bí mật xuyên không của bạn sẽ không ai tự biết. Vật dụng hiện đại mang theo (tối đa 1–2 món) cũng hết pin, hết ga theo thời gian — khiến từng quyết định đều chân thực.
+              Suy nghĩ thầm kín và bí mật xuyên không của bạn sẽ không ai tự biết. Vật dụng hiện đại mang theo (tối đa
+              1–2 món) cũng hết pin, hết ga theo thời gian — khiến từng quyết định đều chân thực.
             </p>
           </article>
         </div>
@@ -1320,15 +1368,20 @@ h1, h2, h3 {
           </div>
           <h2>Chọn điểm khởi đầu của bạn trên dải đất năm 1902</h2>
           <p>
-            Mỗi vùng đất mang khẩu khí, ẩm thực, nhịp sống và cơ hội làm ăn khác hẳn. Bạn có thể bắt đầu ở một nơi rồi xuôi ngược bằng tàu hỏa, đò dọc hay tàu thủy hơi nước.
+            Mỗi vùng đất mang khẩu khí, ẩm thực, nhịp sống và cơ hội làm ăn khác hẳn. Bạn có thể bắt đầu ở một nơi rồi
+            xuôi ngược bằng tàu hỏa, đò dọc hay tàu thủy hơi nước.
           </p>
         </div>
 
         <div class="tab-bar" role="tablist" aria-label="Bốn vùng đất mở năm 1902">
-          <button class="tab-btn" role="tab" id="tab-hanoi" aria-selected="true" aria-controls="panel-hanoi" type="button">Hà Nội · 36 Phố Phường</button>
-          <button class="tab-btn" role="tab" id="tab-bacbo" aria-selected="false" aria-controls="panel-bacbo" type="button">Làng Quê Bắc Bộ</button>
-          <button class="tab-btn" role="tab" id="tab-hue" aria-selected="false" aria-controls="panel-hue" type="button">Cố Đô Huế &amp; Hội An</button>
-          <button class="tab-btn" role="tab" id="tab-saigon" aria-selected="false" aria-controls="panel-saigon" type="button">Sài Gòn – Chợ Lớn</button>
+          <button class="tab-btn" role="tab" id="tab-hanoi" aria-selected="true" aria-controls="panel-hanoi"
+            type="button">Hà Nội · 36 Phố Phường</button>
+          <button class="tab-btn" role="tab" id="tab-bacbo" aria-selected="false" aria-controls="panel-bacbo"
+            type="button">Làng Quê Bắc Bộ</button>
+          <button class="tab-btn" role="tab" id="tab-hue" aria-selected="false" aria-controls="panel-hue"
+            type="button">Cố Đô Huế &amp; Hội An</button>
+          <button class="tab-btn" role="tab" id="tab-saigon" aria-selected="false" aria-controls="panel-saigon"
+            type="button">Sài Gòn – Chợ Lớn</button>
         </div>
 
         <div class="region-panel" role="tabpanel" id="panel-hanoi" aria-labelledby="tab-hanoi">
@@ -1337,16 +1390,22 @@ h1, h2, h3 {
               <span class="region-tag">Bắc Kỳ · Kinh Kỳ Giao Thời</span>
               <h3>Hà Nội — 36 Phố Phường &amp; Phố Tây Mới Mở</h3>
               <p>
-                Hàng Đào rực màu tơ lụa, chợ Đồng Xuân nườm nượp ghe thuyền từ bến sông Hồng, còn bên kia Bờ Hồ là nhà in, hiệu ảnh, ga Hàng Cỏ và tuyến tàu điện leng keng vừa mở. Cuối năm 1902, Cuộc Đấu Xảo Hà Nội đang rục rịch đón nghệ nhân khắp ba kỳ.
+                Hàng Đào rực màu tơ lụa, chợ Đồng Xuân nườm nượp ghe thuyền từ bến sông Hồng, còn bên kia Bờ Hồ là nhà
+                in, hiệu ảnh, ga Hàng Cỏ và tuyến tàu điện leng keng vừa mở. Cuối năm 1902, Cuộc Đấu Xảo Hà Nội đang rục
+                rịch đón nghệ nhân khắp ba kỳ.
               </p>
               <p>
-                <strong>Hợp với người chơi thích:</strong> Mở tiệm ăn/tiệm trà, buôn tơ lụa – thủ công, kết giao giới ký giả – nho sĩ mới, hòa vào không khí phố cổ tinh tế.
+                <strong>Hợp với người chơi thích:</strong> Mở tiệm ăn/tiệm trà, buôn tơ lụa – thủ công, kết giao giới ký
+                giả – nho sĩ mới, hòa vào không khí phố cổ tinh tế.
               </p>
             </div>
             <ul class="detail-list">
-              <li><strong>Địa điểm nổi bật:</strong> Phố Hàng Đào, Hàng Bạc, chợ Đồng Xuân, Bờ Hồ Hoàn Kiếm, ga Hàng Cỏ, cầu Long Biên.</li>
-              <li><strong>Hương vị 1902:</strong> Bánh cuốn Thanh Trì, bún thang, gánh phở sơ khai, chè sen, trà mạn.</li>
-              <li><strong>Nhịp sống:</strong> Lịch thiệp, trọng chữ tín và lời ăn tiếng nói; dễ gây tiếng vang nếu làm ra món ngon hoặc hàng khéo.</li>
+              <li><strong>Địa điểm nổi bật:</strong> Phố Hàng Đào, Hàng Bạc, chợ Đồng Xuân, Bờ Hồ Hoàn Kiếm, ga Hàng Cỏ,
+                cầu Long Biên.</li>
+              <li><strong>Hương vị 1902:</strong> Bánh cuốn Thanh Trì, bún thang, gánh phở sơ khai, chè sen, trà mạn.
+              </li>
+              <li><strong>Nhịp sống:</strong> Lịch thiệp, trọng chữ tín và lời ăn tiếng nói; dễ gây tiếng vang nếu làm
+                ra món ngon hoặc hàng khéo.</li>
             </ul>
           </div>
         </div>
@@ -1357,16 +1416,22 @@ h1, h2, h3 {
               <span class="region-tag">Đồng Bằng · Điền Viên &amp; Làng Nghề</span>
               <h3>Làng Quê Đồng Bằng Bắc Bộ</h3>
               <p>
-                Nơi thời gian trôi theo con nước sông Hồng – sông Đuống, tiếng gà gáy sáng và những phiên chợ họp ngày chẵn lẻ. Các làng nghề gốm, dệt lụa, làm giấy dó giữ những bí quyết truyền đời đang chờ người biết cách đưa ra phố lớn.
+                Nơi thời gian trôi theo con nước sông Hồng – sông Đuống, tiếng gà gáy sáng và những phiên chợ họp ngày
+                chẵn lẻ. Các làng nghề gốm, dệt lụa, làm giấy dó giữ những bí quyết truyền đời đang chờ người biết cách
+                đưa ra phố lớn.
               </p>
               <p>
-                <strong>Hợp với người chơi thích:</strong> Nhịp sống chữa lành, điền viên, cải tiến sản phẩm làng nghề, gắn bó tình làng nghĩa xóm.
+                <strong>Hợp với người chơi thích:</strong> Nhịp sống chữa lành, điền viên, cải tiến sản phẩm làng nghề,
+                gắn bó tình làng nghĩa xóm.
               </p>
             </div>
             <ul class="detail-list">
-              <li><strong>Địa điểm nổi bật:</strong> Bến đò ngang, chợ phiên, đình làng cổ, làng gốm Bát Tràng, làng lụa Vạn Phúc, giấy dó Yên Thái.</li>
-              <li><strong>Hương vị 1902:</strong> Cơm niêu cá kho, canh cua đồng, bánh đúc lạc, chè xanh nấu ấm đất.</li>
-              <li><strong>Nhịp sống:</strong> Mộc mạc, trọng thứ bậc gia phong; người lạ đến làng cần khéo ứng xử với lý trưởng và bà con.</li>
+              <li><strong>Địa điểm nổi bật:</strong> Bến đò ngang, chợ phiên, đình làng cổ, làng gốm Bát Tràng, làng lụa
+                Vạn Phúc, giấy dó Yên Thái.</li>
+              <li><strong>Hương vị 1902:</strong> Cơm niêu cá kho, canh cua đồng, bánh đúc lạc, chè xanh nấu ấm đất.
+              </li>
+              <li><strong>Nhịp sống:</strong> Mộc mạc, trọng thứ bậc gia phong; người lạ đến làng cần khéo ứng xử với lý
+                trưởng và bà con.</li>
             </ul>
           </div>
         </div>
@@ -1377,16 +1442,22 @@ h1, h2, h3 {
               <span class="region-tag">Trung Kỳ · Trầm Mặc &amp; Thương Cảng</span>
               <h3>Cố Đô Huế &amp; Phố Cảng Hội An</h3>
               <p>
-                Huế dịu dàng bên dòng sông Hương với chợ Đông Ba, phố Gia Hội và nét lễ nghĩa cung đình – nho sĩ. Xuôi vào nam không xa là Hội An mái ngói âm dương, nơi thuyền buôn tấp nập trao đổi trà, quế, gốm sứ và tơ lụa.
+                Huế dịu dàng bên dòng sông Hương với chợ Đông Ba, phố Gia Hội và nét lễ nghĩa cung đình – nho sĩ. Xuôi
+                vào nam không xa là Hội An mái ngói âm dương, nơi thuyền buôn tấp nập trao đổi trà, quế, gốm sứ và tơ
+                lụa.
               </p>
               <p>
-                <strong>Hợp với người chơi thích:</strong> Văn hóa tao nhã, ẩm thực cầu kỳ, thư họa – trà đạo và giao thương đường biển.
+                <strong>Hợp với người chơi thích:</strong> Văn hóa tao nhã, ẩm thực cầu kỳ, thư họa – trà đạo và giao
+                thương đường biển.
               </p>
             </div>
             <ul class="detail-list">
-              <li><strong>Địa điểm nổi bật:</strong> Sông Hương, chợ Đông Ba, phố Gia Hội, chùa Thiên Mụ, thương cảng cổ Hội An.</li>
-              <li><strong>Hương vị 1902:</strong> Bún bò, bánh bèo chén, chè hạt sen long nhãn, trà sen cung đình, cao lầu Hội An.</li>
-              <li><strong>Nhịp sống:</strong> Chậm rãi, nhẹ nhàng, đề cao sự tinh tế trong cách pha trà, tiếp khách và giữ lễ.</li>
+              <li><strong>Địa điểm nổi bật:</strong> Sông Hương, chợ Đông Ba, phố Gia Hội, chùa Thiên Mụ, thương cảng cổ
+                Hội An.</li>
+              <li><strong>Hương vị 1902:</strong> Bún bò, bánh bèo chén, chè hạt sen long nhãn, trà sen cung đình, cao
+                lầu Hội An.</li>
+              <li><strong>Nhịp sống:</strong> Chậm rãi, nhẹ nhàng, đề cao sự tinh tế trong cách pha trà, tiếp khách và
+                giữ lễ.</li>
             </ul>
           </div>
         </div>
@@ -1397,16 +1468,22 @@ h1, h2, h3 {
               <span class="region-tag">Nam Kỳ · Phóng Khoáng &amp; Thương Mại</span>
               <h3>Sài Gòn – Chợ Lớn &amp; Miền Tây Nam Bộ</h3>
               <p>
-                Bến Nghé – chợ Bến Thành cũ rộn ràng xuồng ghe chở lúa gạo, trái cây miệt vườn; đường Catinat san sát nhà in báo chữ Quốc ngữ, hiệu sách và quán cà phê; Chợ Lớn sầm uất những thương quán Hoa – Việt buôn bán suốt ngày đêm.
+                Bến Nghé – chợ Bến Thành cũ rộn ràng xuồng ghe chở lúa gạo, trái cây miệt vườn; đường Catinat san sát
+                nhà in báo chữ Quốc ngữ, hiệu sách và quán cà phê; Chợ Lớn sầm uất những thương quán Hoa – Việt buôn bán
+                suốt ngày đêm.
               </p>
               <p>
-                <strong>Hợp với người chơi thích:</strong> Khởi nghiệp buôn bán nhanh nhạy, viết báo Quốc ngữ, giao thương rộng mở và tình người hào sảng.
+                <strong>Hợp với người chơi thích:</strong> Khởi nghiệp buôn bán nhanh nhạy, viết báo Quốc ngữ, giao
+                thương rộng mở và tình người hào sảng.
               </p>
             </div>
             <ul class="detail-list">
-              <li><strong>Địa điểm nổi bật:</strong> Bến Nghé, chợ Bến Thành cũ, đường Catinat, khu nhà in báo Quốc ngữ, Chợ Lớn, miệt vườn Mỹ Tho – Cần Thơ.</li>
-              <li><strong>Hương vị 1902:</strong> Hủ tiếu gõ, cà phê vợt, bánh tét, cơm tấm bình dân, trái cây lục tỉnh.</li>
-              <li><strong>Nhịp sống:</strong> Cởi mở với ý tưởng mới, dễ thử nghiệm mô hình kinh doanh nhỏ và kết bạn bốn phương.</li>
+              <li><strong>Địa điểm nổi bật:</strong> Bến Nghé, chợ Bến Thành cũ, đường Catinat, khu nhà in báo Quốc ngữ,
+                Chợ Lớn, miệt vườn Mỹ Tho – Cần Thơ.</li>
+              <li><strong>Hương vị 1902:</strong> Hủ tiếu gõ, cà phê vợt, bánh tét, cơm tấm bình dân, trái cây lục tỉnh.
+              </li>
+              <li><strong>Nhịp sống:</strong> Cởi mở với ý tưởng mới, dễ thử nghiệm mô hình kinh doanh nhỏ và kết bạn
+                bốn phương.</li>
             </ul>
           </div>
         </div>
@@ -1423,7 +1500,8 @@ h1, h2, h3 {
           </div>
           <h2>Trình Tạo Hồ Sơ Nhân Vật Xuyên Không</h2>
           <p>
-            Điền nhanh những nét chính về nhân vật của bạn — hệ thống sẽ tự ghép thành bản hồ sơ gọn đẹp để bạn bấm sao chép và gửi ngay làm tin nhắn đầu tiên.
+            Điền nhanh những nét chính về nhân vật của bạn — hệ thống sẽ tự ghép thành bản hồ sơ gọn đẹp để bạn bấm sao
+            chép và gửi ngay làm tin nhắn đầu tiên.
           </p>
         </div>
 
@@ -1433,8 +1511,10 @@ h1, h2, h3 {
               <div class="field field-full">
                 <label for="f-mode">Kiểu xuyên không</label>
                 <select id="f-mode" name="mode">
-                  <option value="Xuyên vào thân xác người năm 1902">Xuyên vào thân xác người năm 1902 (có sẵn gia cảnh, người quen)</option>
-                  <option value="Nguyên thân xác hiện đại rơi về quá khứ">Nguyên thân xác hiện đại rơi về quá khứ (tự xoay xở từ đầu)</option>
+                  <option value="Xuyên vào thân xác người năm 1902">Xuyên vào thân xác người năm 1902 (có sẵn gia cảnh,
+                    người quen)</option>
+                  <option value="Nguyên thân xác hiện đại rơi về quá khứ">Nguyên thân xác hiện đại rơi về quá khứ (tự
+                    xoay xở từ đầu)</option>
                 </select>
               </div>
 
@@ -1460,38 +1540,45 @@ h1, h2, h3 {
 
               <div class="field field-full">
                 <label for="f-background">Xuất thân / Hoàn cảnh ban đầu</label>
-                <input id="f-background" name="background" type="text" placeholder="vd: Con gái hiệu trà nhỏ ở Hàng Đào mới sa sút / Khách lạ mới đặt chân xuống bến" />
+                <input id="f-background" name="background" type="text"
+                  placeholder="vd: Con gái hiệu trà nhỏ ở Hàng Đào mới sa sút / Khách lạ mới đặt chân xuống bến" />
               </div>
 
               <div class="field field-full">
                 <label for="f-appearance">Ngoại hình &amp; Trang phục ban đầu</label>
-                <input id="f-appearance" name="appearance" type="text" placeholder="vd: Tóc búi gọn, mặc áo dài ngũ thân màu nâu non, dáng người nhỏ nhắn" />
+                <input id="f-appearance" name="appearance" type="text"
+                  placeholder="vd: Tóc búi gọn, mặc áo dài ngũ thân màu nâu non, dáng người nhỏ nhắn" />
               </div>
 
               <div class="field field-full">
                 <label for="f-personality">Tính cách &amp; Cách nói chuyện</label>
-                <input id="f-personality" name="personality" type="text" placeholder="vd: Điềm tĩnh, hay quan sát, nói chuyện lễ phép nhưng có chút hóm hỉnh" />
+                <input id="f-personality" name="personality" type="text"
+                  placeholder="vd: Điềm tĩnh, hay quan sát, nói chuyện lễ phép nhưng có chút hóm hỉnh" />
               </div>
 
               <div class="field field-full">
                 <label for="f-knowledge">Kiến thức / Nghề nghiệp hiện đại sở trường</label>
-                <input id="f-knowledge" name="knowledge" type="text" placeholder="vd: Pha chế trà &amp; làm bánh, ghi chép sổ sách, biết sơ cứu cơ bản" />
+                <input id="f-knowledge" name="knowledge" type="text"
+                  placeholder="vd: Pha chế trà &amp; làm bánh, ghi chép sổ sách, biết sơ cứu cơ bản" />
               </div>
 
               <div class="field field-full">
                 <label for="f-items">Vật dụng hiện đại mang theo (tối đa 1–2 món nhỏ)</label>
-                <input id="f-items" name="items" type="text" placeholder="vd: Điện thoại còn 38% pin (không sóng) và 1 sổ tay nhỏ" />
+                <input id="f-items" name="items" type="text"
+                  placeholder="vd: Điện thoại còn 38% pin (không sóng) và 1 sổ tay nhỏ" />
                 <span class="field-hint">Để trống nếu bạn muốn xuyên không tay trắng hoàn toàn.</span>
               </div>
 
               <div class="field field-full">
                 <label for="f-goal">Mong muốn bước đầu ở năm 1902</label>
-                <input id="f-goal" name="goal" type="text" placeholder="vd: Gây dựng lại tiệm trà nhỏ, sống bình yên và tìm hiểu lý do mình rơi về đây" />
+                <input id="f-goal" name="goal" type="text"
+                  placeholder="vd: Gây dựng lại tiệm trà nhỏ, sống bình yên và tìm hiểu lý do mình rơi về đây" />
               </div>
 
               <div class="field field-full">
                 <label for="f-secret">Bí mật riêng (người năm 1902 sẽ không tự biết)</label>
-                <textarea id="f-secret" name="secret" placeholder="vd: Ký ức về một người quen ở thế kỷ 21, hoặc lý do thật sự khiến mình muốn ở lại..."></textarea>
+                <textarea id="f-secret" name="secret"
+                  placeholder="vd: Ký ức về một người quen ở thế kỷ 21, hoặc lý do thật sự khiến mình muốn ở lại..."></textarea>
               </div>
             </div>
           </form>
@@ -1504,7 +1591,11 @@ h1, h2, h3 {
             <pre class="profile-output" id="profile-output" aria-live="polite"></pre>
             <div class="preview-actions">
               <button class="btn btn-primary" id="btn-copy-profile" type="button">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
                 Sao chép hồ sơ
               </button>
               <button class="btn btn-secondary" id="btn-reset-profile" type="button">Làm mới</button>
@@ -1524,7 +1615,8 @@ h1, h2, h3 {
           </div>
           <h2>Cẩm Nang Lệnh &amp; Xem Trước Giao Diện</h2>
           <p>
-            Bạn có thể gõ riêng từng lệnh để mở sổ sách cổ phong, hoặc gõ kèm cuối lời thoại. Dưới đây là hình dáng thật của thẻ thông báo và thẻ sổ sách khi hiển thị trong khung trò chuyện.
+            Bạn có thể gõ riêng từng lệnh để mở sổ sách cổ phong, hoặc gõ kèm cuối lời thoại. Dưới đây là hình dáng thật
+            của thẻ thông báo và thẻ sổ sách khi hiển thị trong khung trò chuyện.
           </p>
         </div>
 
@@ -1555,20 +1647,27 @@ h1, h2, h3 {
                   <td>Kiểm tra tiền bạc (đồng bạc, hào, xu), giấy tờ và tình trạng đồ hiện đại còn lại.</td>
                 </tr>
                 <tr>
+                  <td><span class="cmd-code">/phone</span></td>
+                  <td>Mở chiếc điện thoại ngoại tuyến (Ghi chú cũ, Thư viện ảnh, Pin — chỉ dùng khi có mang máy và còn pin).</td>
+                </tr>
+                <tr>
                   <td><span class="cmd-code">/news</span></td>
                   <td>Đọc Nhật Báo &amp; Cáo Thị Phố Chợ: tin thời sự 1902, giá cả và lời đồn quanh phố.</td>
                 </tr>
                 <tr>
                   <td><span class="cmd-code">/tone</span></td>
-                  <td>Đổi mức độ hiện thực xã hội: <code>/tone nhẹ</code> (chữa lành), <code>/tone vừa</code>, <code>/tone gắt</code>.</td>
+                  <td>Đổi mức độ hiện thực xã hội: <code>/tone nhẹ</code> (chữa lành), <code>/tone vừa</code>,
+                    <code>/tone gắt</code>.</td>
                 </tr>
                 <tr>
                   <td><span class="cmd-code">/intimacy</span></td>
-                  <td>Chỉnh mạch tình cảm trưởng thành: <code>tự nhiên</code>, <code>on</code>, hoặc <code>off</code> (dừng ngay).</td>
+                  <td>Chỉnh mạch tình cảm trưởng thành: <code>tự nhiên</code>, <code>on</code>, hoặc <code>off</code>
+                    (dừng ngay).</td>
                 </tr>
                 <tr>
                   <td><span class="cmd-code">/length</span></td>
-                  <td>Chỉnh độ dài đoạn truyện: <code>/length 1</code> (gọn), <code>2</code> (chuẩn), <code>3</code> (đại cảnh).</td>
+                  <td>Chỉnh độ dài đoạn truyện: <code>/length 1</code> (gọn), <code>2</code> (chuẩn), <code>3</code>
+                    (đại cảnh).</td>
                 </tr>
                 <tr>
                   <td><span class="cmd-code">/tua</span></td>
@@ -1583,7 +1682,8 @@ h1, h2, h3 {
               <div class="demo-label">Mẫu 1 · Thông Báo Dấu Mốc (văn bản gọn, tự xuất khi có cột mốc)</div>
               <div class="milestone-quote">
                 <div class="milestone-quote-hd">Dấu Mốc 1902 · Ngày 4 · Hà Nội</div>
-                <div><strong>Dấu Ấn Cánh Bướm vừa hình thành</strong> — Cách ủ trà sen lạnh và gói giấy sạch sẽ của bạn đã được hai vị khách quen phố Hàng Đào truyền tai nhau đến tận đầu Hàng Bạc.</div>
+                <div><strong>Dấu Ấn Cánh Bướm vừa hình thành</strong> — Cách ủ trà sen lạnh và gói giấy sạch sẽ của bạn
+                  đã được hai vị khách quen phố Hàng Đào truyền tai nhau đến tận đầu Hàng Bạc.</div>
               </div>
             </div>
 
@@ -1609,16 +1709,21 @@ h1, h2, h3 {
                   <div class="pcnx-pane pcnx-p1">
                     <details class="pcnx-item" open>
                       <summary>Túi tiền vải chàm</summary>
-                      <p style="margin:6px 0 0;">2 đồng bạc trắng Đông Dương, 6 hào lẻ và 18 đồng xu đồng đủ chi tiêu sinh hoạt vài ngày.</p>
+                      <p style="margin:6px 0 0;">2 đồng bạc trắng Đông Dương, 6 hào lẻ và 18 đồng xu đồng đủ chi tiêu
+                        sinh hoạt vài ngày.</p>
                     </details>
-                    <div class="pcnx-item"><strong>Hành trang xưa:</strong> 1 ô vải dầu, 1 gói trà mạn ướp sen, khăn tay thêu mộc.</div>
+                    <div class="pcnx-item"><strong>Hành trang xưa:</strong> 1 ô vải dầu, 1 gói trà mạn ướp sen, khăn tay
+                      thêu mộc.</div>
                   </div>
                   <div class="pcnx-pane pcnx-p2">
-                    <div class="pcnx-item"><strong>Điện thoại thông minh:</strong> Pin còn 34%, không có sóng, đã bật chế độ tiết kiệm và cất kỹ trong túi áo trong.</div>
-                    <div class="pcnx-item"><strong>Sổ tay bìa kraft:</strong> Còn khoảng 50 trang trắng, có ghi sẵn vài công thức pha chế và sơ cứu.</div>
+                    <div class="pcnx-item"><strong>Điện thoại thông minh:</strong> Pin còn 34%, không có sóng, đã bật
+                      chế độ tiết kiệm và cất kỹ trong túi áo trong.</div>
+                    <div class="pcnx-item"><strong>Sổ tay bìa kraft:</strong> Còn khoảng 50 trang trắng, có ghi sẵn vài
+                      công thức pha chế và sơ cứu.</div>
                   </div>
                   <div class="pcnx-pane pcnx-p3">
-                    <div class="pcnx-item"><strong>Giấy giới thiệu của ông Ký Bách:</strong> Thư tay viết bằng chữ Quốc ngữ và chữ Nho, giúp bạn dễ vào hỏi chuyện các hiệu buôn quanh Bờ Hồ.</div>
+                    <div class="pcnx-item"><strong>Giấy giới thiệu của ông Ký Bách:</strong> Thư tay viết bằng chữ Quốc
+                      ngữ và chữ Nho, giúp bạn dễ vào hỏi chuyện các hiệu buôn quanh Bờ Hồ.</div>
                   </div>
                 </div>
               </div>
@@ -1638,7 +1743,8 @@ h1, h2, h3 {
           </div>
           <h2>Nối Tiếp Phòng Chat Mới (Lệnh Chuyển Sinh)</h2>
           <p>
-            Khi cuộc trò chuyện đã kéo dài nhiều chục đoạn, bạn chỉ cần sao chép Phần 1 dán vào cuối phòng cũ để xuất bản <strong>Hồ Sơ Ký Ức 10 Mục</strong>, rồi dùng Phần 2 dán vào phòng mới để chơi tiếp liền mạch.
+            Khi cuộc trò chuyện đã kéo dài nhiều chục đoạn, bạn chỉ cần sao chép Phần 1 dán vào cuối phòng cũ để xuất
+            bản <strong>Hồ Sơ Ký Ức 10 Mục</strong>, rồi dùng Phần 2 dán vào phòng mới để chơi tiếp liền mạch.
           </p>
         </div>
 
@@ -1646,7 +1752,8 @@ h1, h2, h3 {
           <article class="prompt-box">
             <div class="prompt-box-head">
               <h3>Phần 1 · Xuất Hồ Sơ Ký Ức (Phòng cũ)</h3>
-              <button class="btn btn-primary btn-sm" type="button" data-copy-target="prompt-part-1">Sao chép Phần 1</button>
+              <button class="btn btn-primary btn-sm" type="button" data-copy-target="prompt-part-1">Sao chép Phần
+                1</button>
             </div>
             <pre class="prompt-pre" id="prompt-part-1">(OOC: LỆNH CHUYỂN SINH — TỔNG KẾT TOÀN BỘ HỒ SƠ KÝ ỨC ĐỂ NỐI TIẾP PHÒNG CHAT MỚI)
 
@@ -1671,7 +1778,8 @@ X. GHI CHÚ VĂN PHONG, TÔNG TRUYỆN (/tone, /intimacy, /length) &amp; THỎA 
           <article class="prompt-box">
             <div class="prompt-box-head">
               <h3>Phần 2 · Nạp Hồ Sơ &amp; Chơi Tiếp (Phòng mới)</h3>
-              <button class="btn btn-primary btn-sm" type="button" data-copy-target="prompt-part-2">Sao chép Phần 2</button>
+              <button class="btn btn-primary btn-sm" type="button" data-copy-target="prompt-part-2">Sao chép Phần
+                2</button>
             </div>
             <pre class="prompt-pre" id="prompt-part-2">(OOC: NẠP HỒ SƠ KÝ ỨC — NỐI TIẾP CÂU CHUYỆN TỪ PHÒNG CHAT CŨ)
 
@@ -1703,171 +1811,172 @@ Dưới đây là toàn bộ HỒ SƠ KÝ ỨC 10 mục từ phòng trò chuyệ
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-(function () {
-  'use strict';
+    (function () {
+      'use strict';
 
-  const toastEl = document.getElementById('toast');
-  let toastTimer = null;
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
 
-  function showToast(message) {
-    if (!toastEl) return;
-    toastEl.textContent = message;
-    toastEl.classList.add('is-visible');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastEl.classList.remove('is-visible');
-    }, 2400);
-  }
-
-  async function copyText(text, successMsg) {
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        showToast(successMsg);
-        return;
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('is-visible');
+        }, 2400);
       }
-    } catch (_) {
-      // Fall back to textarea copy below (needed for file:// previews)
-    }
 
-    const area = document.createElement('textarea');
-    area.value = text;
-    area.setAttribute('readonly', '');
-    area.style.position = 'fixed';
-    area.style.left = '-9999px';
-    document.body.appendChild(area);
-    area.select();
-    try {
-      document.execCommand('copy');
-      showToast(successMsg);
-    } catch (_) {
-      showToast('Không thể sao chép tự động — bạn hãy bôi đen và nhấn Ctrl+C nhé.');
-    }
-    document.body.removeChild(area);
-  }
+      async function copyText(text, successMsg) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            showToast(successMsg);
+            return;
+          }
+        } catch (_) {
+          // Fall back to textarea copy below (needed for file:// previews)
+        }
 
-  // 1. Accessible Region Tabs
-  const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
-  tabButtons.forEach((btn, index) => {
-    btn.addEventListener('click', () => activateTab(btn));
-    btn.addEventListener('keydown', (event) => {
-      let nextIndex = null;
-      if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabButtons.length;
-      if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
-      if (nextIndex !== null) {
-        event.preventDefault();
-        tabButtons[nextIndex].focus();
-        activateTab(tabButtons[nextIndex]);
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (_) {
+          showToast('Không thể sao chép tự động — bạn hãy bôi đen và nhấn Ctrl+C nhé.');
+        }
+        document.body.removeChild(area);
       }
-    });
-  });
 
-  function activateTab(activeBtn) {
-    tabButtons.forEach((btn) => {
-      const isCurrent = btn === activeBtn;
-      btn.setAttribute('aria-selected', String(isCurrent));
-      const panelId = btn.getAttribute('aria-controls');
-      const panel = panelId ? document.getElementById(panelId) : null;
-      if (panel) panel.hidden = !isCurrent;
-    });
-  }
+      // 1. Accessible Region Tabs
+      const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
+      tabButtons.forEach((btn, index) => {
+        btn.addEventListener('click', () => activateTab(btn));
+        btn.addEventListener('keydown', (event) => {
+          let nextIndex = null;
+          if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabButtons.length;
+          if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
+          if (nextIndex !== null) {
+            event.preventDefault();
+            tabButtons[nextIndex].focus();
+            activateTab(tabButtons[nextIndex]);
+          }
+        });
+      });
 
-  // 2. Live Character Profile Builder
-  const form = document.getElementById('profile-form');
-  const outputEl = document.getElementById('profile-output');
-  const btnSample = document.getElementById('btn-sample');
-  const btnCopyProfile = document.getElementById('btn-copy-profile');
-  const btnResetProfile = document.getElementById('btn-reset-profile');
+      function activateTab(activeBtn) {
+        tabButtons.forEach((btn) => {
+          const isCurrent = btn === activeBtn;
+          btn.setAttribute('aria-selected', String(isCurrent));
+          const panelId = btn.getAttribute('aria-controls');
+          const panel = panelId ? document.getElementById(panelId) : null;
+          if (panel) panel.hidden = !isCurrent;
+        });
+      }
 
-  const fields = {
-    mode: document.getElementById('f-mode'),
-    name: document.getElementById('f-name'),
-    ageGender: document.getElementById('f-age-gender'),
-    region: document.getElementById('f-region'),
-    background: document.getElementById('f-background'),
-    appearance: document.getElementById('f-appearance'),
-    personality: document.getElementById('f-personality'),
-    knowledge: document.getElementById('f-knowledge'),
-    items: document.getElementById('f-items'),
-    goal: document.getElementById('f-goal'),
-    secret: document.getElementById('f-secret')
-  };
+      // 2. Live Character Profile Builder
+      const form = document.getElementById('profile-form');
+      const outputEl = document.getElementById('profile-output');
+      const btnSample = document.getElementById('btn-sample');
+      const btnCopyProfile = document.getElementById('btn-copy-profile');
+      const btnResetProfile = document.getElementById('btn-reset-profile');
 
-  function val(el, fallback) {
-    if (!el) return fallback;
-    const trimmed = (el.value || '').trim();
-    return trimmed ? trimmed : fallback;
-  }
+      const fields = {
+        mode: document.getElementById('f-mode'),
+        name: document.getElementById('f-name'),
+        ageGender: document.getElementById('f-age-gender'),
+        region: document.getElementById('f-region'),
+        background: document.getElementById('f-background'),
+        appearance: document.getElementById('f-appearance'),
+        personality: document.getElementById('f-personality'),
+        knowledge: document.getElementById('f-knowledge'),
+        items: document.getElementById('f-items'),
+        goal: document.getElementById('f-goal'),
+        secret: document.getElementById('f-secret')
+      };
 
-  function renderProfile() {
-    if (!outputEl) return;
-    const lines = [
-      '[HỒ SƠ NHÂN VẬT — PHỐ CŨ NĂM XƯA 1902]',
-      `- Kiểu xuyên không: ${val(fields.mode, 'Xuyên vào thân xác người năm 1902')}`,
-      `- Tên nhân vật: ${val(fields.name, '[Chưa điền]')}`,
-      `- Tuổi / Giới tính: ${val(fields.ageGender, '[Chưa điền]')}`,
-      `- Vùng đất bắt đầu: ${val(fields.region, 'Hà Nội — 36 Phố Phường & Phố Tây')}`,
-      `- Xuất thân / Hoàn cảnh ban đầu: ${val(fields.background, '[Tự do theo vùng đất]')}`,
-      `- Ngoại hình & Trang phục ban đầu: ${val(fields.appearance, '[Gọn gàng, hợp thời 1902]')}`,
-      `- Tính cách & Cách nói chuyện: ${val(fields.personality, '[Chưa điền]')}`,
-      `- Kiến thức / Nghề nghiệp hiện đại sở trường: ${val(fields.knowledge, '[Chưa điền]')}`,
-      `- Vật dụng hiện đại mang theo: ${val(fields.items, 'Không mang theo')}`,
-      `- Mong muốn bước đầu ở năm 1902: ${val(fields.goal, '[Khám phá và ổn định cuộc sống]')}`,
-      `- Bí mật riêng (người năm 1902 không tự biết): ${val(fields.secret, 'Không có')}`
-    ];
-    outputEl.textContent = lines.join('\n');
-  }
+      function val(el, fallback) {
+        if (!el) return fallback;
+        const trimmed = (el.value || '').trim();
+        return trimmed ? trimmed : fallback;
+      }
 
-  if (form) {
-    form.addEventListener('input', renderProfile);
-    form.addEventListener('change', renderProfile);
-  }
+      function renderProfile() {
+        if (!outputEl) return;
+        const lines = [
+          '[HỒ SƠ NHÂN VẬT — PHỐ CŨ NĂM XƯA 1902]',
+          `- Kiểu xuyên không: ${val(fields.mode, 'Xuyên vào thân xác người năm 1902')}`,
+          `- Tên nhân vật: ${val(fields.name, '[Chưa điền]')}`,
+          `- Tuổi / Giới tính: ${val(fields.ageGender, '[Chưa điền]')}`,
+          `- Vùng đất bắt đầu: ${val(fields.region, 'Hà Nội — 36 Phố Phường & Phố Tây')}`,
+          `- Xuất thân / Hoàn cảnh ban đầu: ${val(fields.background, '[Tự do theo vùng đất]')}`,
+          `- Ngoại hình & Trang phục ban đầu: ${val(fields.appearance, '[Gọn gàng, hợp thời 1902]')}`,
+          `- Tính cách & Cách nói chuyện: ${val(fields.personality, '[Chưa điền]')}`,
+          `- Kiến thức / Nghề nghiệp hiện đại sở trường: ${val(fields.knowledge, '[Chưa điền]')}`,
+          `- Vật dụng hiện đại mang theo: ${val(fields.items, 'Không mang theo')}`,
+          `- Mong muốn bước đầu ở năm 1902: ${val(fields.goal, '[Khám phá và ổn định cuộc sống]')}`,
+          `- Bí mật riêng (người năm 1902 không tự biết): ${val(fields.secret, 'Không có')}`
+        ];
+        outputEl.textContent = lines.join('\n');
+      }
 
-  if (btnSample) {
-    btnSample.addEventListener('click', () => {
-      fields.mode.value = 'Xuyên vào thân xác người năm 1902';
-      fields.name.value = 'Trần Minh Khuê';
-      fields.ageGender.value = '24 tuổi · Nữ';
-      fields.region.value = 'Hà Nội — 36 Phố Phường & Phố Tây';
-      fields.background.value = 'Con gái chủ tiệm trà nhỏ ở cuối phố Hàng Đào đang vắng khách';
-      fields.appearance.value = 'Tóc vấn gọn, mặc áo dài ngũ thân màu nâu non, đeo khăn tay vải mộc';
-      fields.personality.value = 'Điềm đạm, tinh ý, ăn nói nhỏ nhẹ nhưng tính toán buôn bán rất sắc sảo';
-      fields.knowledge.value = 'Pha chế trà & làm bánh, ghi chép sổ sách rõ ràng, vệ sinh ẩm thực hiện đại';
-      fields.items.value = '1 cuốn sổ tay nhỏ và 1 chiếc bật lửa ga còn khoảng nửa bình';
-      fields.goal.value = 'Gây dựng lại tiệm trà gia đình, sống chậm giữa Hà Nội 1902 và tìm manh mối về lý do xuyên về đây';
-      fields.secret.value = 'Từng là chủ một tiệm trà nhỏ ở thế kỷ 21; trong túi áo luôn giấu một tấm ảnh cũ bị nhòe góc';
+      if (form) {
+        form.addEventListener('input', renderProfile);
+        form.addEventListener('change', renderProfile);
+      }
+
+      if (btnSample) {
+        btnSample.addEventListener('click', () => {
+          fields.mode.value = 'Xuyên vào thân xác người năm 1902';
+          fields.name.value = 'Trần Minh Khuê';
+          fields.ageGender.value = '24 tuổi · Nữ';
+          fields.region.value = 'Hà Nội — 36 Phố Phường & Phố Tây';
+          fields.background.value = 'Con gái chủ tiệm trà nhỏ ở cuối phố Hàng Đào đang vắng khách';
+          fields.appearance.value = 'Tóc vấn gọn, mặc áo dài ngũ thân màu nâu non, đeo khăn tay vải mộc';
+          fields.personality.value = 'Điềm đạm, tinh ý, ăn nói nhỏ nhẹ nhưng tính toán buôn bán rất sắc sảo';
+          fields.knowledge.value = 'Pha chế trà & làm bánh, ghi chép sổ sách rõ ràng, vệ sinh ẩm thực hiện đại';
+          fields.items.value = '1 cuốn sổ tay nhỏ và 1 chiếc bật lửa ga còn khoảng nửa bình';
+          fields.goal.value = 'Gây dựng lại tiệm trà gia đình, sống chậm giữa Hà Nội 1902 và tìm manh mối về lý do xuyên về đây';
+          fields.secret.value = 'Từng là chủ một tiệm trà nhỏ ở thế kỷ 21; trong túi áo luôn giấu một tấm ảnh cũ bị nhòe góc';
+          renderProfile();
+          showToast('Đã điền mẫu gợi ý — bạn có thể chỉnh lại theo ý mình.');
+        });
+      }
+
+      if (btnCopyProfile) {
+        btnCopyProfile.addEventListener('click', () => {
+          copyText(outputEl.textContent, 'Đã sao chép Hồ Sơ Nhân Vật!');
+        });
+      }
+
+      if (btnResetProfile) {
+        btnResetProfile.addEventListener('click', () => {
+          if (form) form.reset();
+          renderProfile();
+          showToast('Đã làm mới biểu mẫu.');
+        });
+      }
+
+      // 3. Copy buttons for Chuyển Sinh prompts
+      document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-copy-target');
+          const targetEl = targetId ? document.getElementById(targetId) : null;
+          if (targetEl) {
+            copyText(targetEl.textContent, 'Đã sao chép mẫu nối tiếp phòng chat!');
+          }
+        });
+      });
+
       renderProfile();
-      showToast('Đã điền mẫu gợi ý — bạn có thể chỉnh lại theo ý mình.');
-    });
-  }
-
-  if (btnCopyProfile) {
-    btnCopyProfile.addEventListener('click', () => {
-      copyText(outputEl.textContent, 'Đã sao chép Hồ Sơ Nhân Vật!');
-    });
-  }
-
-  if (btnResetProfile) {
-    btnResetProfile.addEventListener('click', () => {
-      if (form) form.reset();
-      renderProfile();
-      showToast('Đã làm mới biểu mẫu.');
-    });
-  }
-
-  // 3. Copy buttons for Chuyển Sinh prompts
-  document.querySelectorAll('[data-copy-target]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.getAttribute('data-copy-target');
-      const targetEl = targetId ? document.getElementById(targetId) : null;
-      if (targetEl) {
-        copyText(targetEl.textContent, 'Đã sao chép mẫu nối tiếp phòng chat!');
-      }
-    });
-  });
-
-  renderProfile();
-})();
+    })();
   </script>
 </body>
+
 </html>
